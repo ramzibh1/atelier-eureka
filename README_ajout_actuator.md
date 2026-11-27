@@ -25,9 +25,9 @@ Après redémarrage de MySQL, JOB repasse UP.
 
 | Question | Réponse |
 |---|---|
-| Nombre de requêtes HTTP traitées (COUNT de `http.server.requests`) | … |
-| Durée de la requête la plus lente (MAX) | … |
-| Résultat de `http.server.requests?tag=status:200` | … |
+| Nombre de requêtes HTTP traitées (COUNT de `http.server.requests`) | 15 requêtes |
+| Durée de la requête la plus lente (MAX) | 1,88 s (1.8810023 secondes) |
+| Résultat de `http.server.requests?tag=status:200` | 15 |
 
 ![metrics Candidat](docs/actuator-metrics-candidat.png)
 
