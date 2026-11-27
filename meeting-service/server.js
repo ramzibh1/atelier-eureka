@@ -1,13 +1,15 @@
 const express = require('express');
 const { Eureka } = require('eureka-js-client');
+const pkg = require('./package.json');
 
 // ---------- Configuration (variables d'environnement) ----------
 const APP_NAME = 'meeting';
-const PORT = parseInt(process.env.PORT || '8083', 10);      // Tâche 1.3 : port lu depuis PORT
+const PORT = parseInt(process.env.PORT || '8083', 10);      // port lu depuis PORT
 const HOST_NAME = process.env.HOST_NAME || 'localhost';
 const IP_ADDR = process.env.IP_ADDR || '127.0.0.1';
 const EUREKA_HOST = process.env.EUREKA_HOST || 'localhost';
 const EUREKA_PORT = parseInt(process.env.EUREKA_PORT || '8761', 10);
+const BASE_URL = `http://${HOST_NAME}:${PORT}`;
 
 // ---------- API REST ----------
 const app = express();
@@ -20,7 +22,23 @@ app.get('/api/meetings/hello', (req, res) => {
   });
 });
 
-// ---------- Client Eureka (Tâche 1.1 et 1.2) ----------
+// ---------- Observabilité (Tâche 1.1 et 1.2) ----------
+// Santé : 200 + {"status": "UP"}
+app.get('/health', (req, res) => {
+  res.status(200).json({ status: 'UP' });
+});
+
+// Informations : nom et version lus dans package.json
+app.get('/info', (req, res) => {
+  res.json({
+    name: pkg.name,
+    version: pkg.version,
+    description: pkg.description,
+    port: PORT,
+  });
+});
+
+// ---------- Client Eureka ----------
 const eurekaClient = new Eureka({
   instance: {
     app: APP_NAME,                                   // apparaît « MEETING » dans le dashboard
@@ -31,7 +49,10 @@ const eurekaClient = new Eureka({
     ipAddr: IP_ADDR,
     port: { $: PORT, '@enabled': true },
     vipAddress: APP_NAME,
-    statusPageUrl: `http://${HOST_NAME}:${PORT}/api/meetings/hello`,
+    // Tâche 1.3 : URL de santé et page de statut déclarées dans Eureka.
+    // Le lien de l'instance dans le dashboard ouvre statusPageUrl (/info).
+    healthCheckUrl: `${BASE_URL}/health`,
+    statusPageUrl: `${BASE_URL}/info`,
     dataCenterInfo: {
       '@class': 'com.netflix.appinfo.InstanceInfo$DefaultDataCenterInfo',
       name: 'MyOwn',
@@ -47,7 +68,7 @@ const eurekaClient = new Eureka({
 });
 
 const server = app.listen(PORT, () => {
-  console.log(`[meeting] HTTP : http://localhost:${PORT}/api/meetings/hello`);
+  console.log(`[meeting] HTTP : ${BASE_URL}/api/meetings/hello  (santé : ${BASE_URL}/health, infos : ${BASE_URL}/info)`);
   eurekaClient.start((error) => {
     console.log(
       error

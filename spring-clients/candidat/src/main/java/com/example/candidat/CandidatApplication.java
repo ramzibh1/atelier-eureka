@@ -14,13 +14,12 @@ public class CandidatApplication {
         SpringApplication.run(CandidatApplication.class, args);
     }
 
-    // Quelques données de départ (base H2 en mémoire : chaque instance a ses propres données)
     @Bean
     CommandLineRunner initData(CandidatRepository repository) {
         return args -> {
             if (repository.count() == 0) {
-                repository.save(new Candidat("Trabelsi", "Sarra", "sarra.trabelsi@example.com"));
-                repository.save(new Candidat("Gharbi", "Karim", "karim.gharbi@example.com"));
+                repository.save(new Candidat("x1", "y1", "x1.y1@outlook.com"));
+                repository.save(new Candidat("x2", "y2", "x2.y2@gmail.com"));
             }
         };
     }

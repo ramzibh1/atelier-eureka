@@ -3,6 +3,8 @@ package com.example.job;
 import java.util.List;
 import java.util.Map;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -13,6 +15,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/jobs")
 public class JobController {
+
+    private static final Logger log = LoggerFactory.getLogger(JobController.class);
 
     private final JobRepository repository;
     private final String port;
@@ -29,11 +33,14 @@ public class JobController {
 
     @GetMapping
     public List<Job> findAll() {
+        log.info("GET /api/jobs : liste demandée");
+        log.debug("Lecture de toutes les offres en base (DEBUG)");
         return repository.findAll();
     }
 
     @PostMapping
     public Job create(@RequestBody Job job) {
+        log.info("POST /api/jobs : création de l'offre {}", job.getTitre());
         return repository.save(job);
     }
 }
