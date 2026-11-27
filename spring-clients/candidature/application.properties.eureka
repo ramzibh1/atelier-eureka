@@ -1,0 +1,10 @@
+# À AJOUTER au application.properties existant (sans écraser datasource / H2 / MySQL)
+# Service
+spring.application.name=candidature
+server.port=8085
+
+# eureka registration
+eureka.client.service-url.defaultZone=http://localhost:8761/eureka
+eureka.client.register-with-eureka=true
+eureka.client.fetch-registry=true
+eureka.instance.prefer-ip-address=true

@@ -1,0 +1,28 @@
+<!-- À AJOUTER dans le pom.xml de Candidat, Job et Candidature.
+     La version Spring Cloud doit correspondre à votre version de Spring Boot :
+       Spring Boot 3.3.x -> Spring Cloud 2023.0.x
+       Spring Boot 3.4.x -> Spring Cloud 2024.0.x
+       Spring Boot 3.5.x -> Spring Cloud 2025.0.x -->
+
+<properties>
+    <spring-cloud.version>2025.0.0</spring-cloud.version>
+</properties>
+
+<dependencies>
+    <dependency>
+        <groupId>org.springframework.cloud</groupId>
+        <artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
+    </dependency>
+</dependencies>
+
+<dependencyManagement>
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-dependencies</artifactId>
+            <version>${spring-cloud.version}</version>
+            <type>pom</type>
+            <scope>import</scope>
+        </dependency>
+    </dependencies>
+</dependencyManagement>
